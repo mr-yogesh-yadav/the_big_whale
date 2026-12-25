@@ -1,0 +1,248 @@
+/* =====================================
+   THE BIG WHALE SHOW
+   STATUSBAR
+   BLACK + BLUE + GOLD THEME
+===================================== */
+
+.tw-statusbar {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(90deg, #070a10 0%, #0b1220 50%, #070a10 100%);
+  padding: 20px 0;
+  border-top: 1px solid rgba(22, 140, 255, 0.24);
+  border-bottom: 1px solid rgba(245, 185, 66, 0.36);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.36),
+    inset 0 0 26px rgba(22, 140, 255, 0.05);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  isolation: isolate;
+}
+
+.tw-statusbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(740px, 85%);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #f5b942, #168cff, transparent);
+  pointer-events: none;
+}
+
+/* MAIN TRACK */
+.tw-statusbar-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  animation: twInfiniteScroll 28s linear infinite;
+  will-change: transform;
+}
+
+/* EACH GROUP */
+.tw-statusbar-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: max-content;
+}
+
+/* ITEM */
+.tw-statusbar-item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.tw-statusbar-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 18px 8px 9px;
+  border-radius: 14px;
+  background: linear-gradient(
+    140deg,
+    rgba(18, 28, 46, 0.9),
+    rgba(10, 15, 25, 0.94)
+  );
+  border: 1px solid rgba(22, 140, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    background 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.tw-statusbar-item:hover .tw-statusbar-card {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    140deg,
+    rgba(24, 38, 62, 0.96),
+    rgba(13, 21, 35, 0.96)
+  );
+  border-color: rgba(245, 185, 66, 0.58);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.38),
+    0 0 20px rgba(22, 140, 255, 0.15);
+}
+
+/* ICON */
+.tw-statusbar-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(22, 140, 255, 0.22), rgba(7, 84, 165, 0.2));
+  color: #168cff;
+  border: 1px solid rgba(22, 140, 255, 0.35);
+  border-radius: 11px;
+  font-size: 15px;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.32s ease,
+    color 0.32s ease,
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.tw-statusbar-item:hover .tw-statusbar-icon {
+  background: linear-gradient(135deg, #f5b942, #ffd66b);
+  color: #080b11;
+  border-color: #f5b942;
+  transform: translateY(-2px) rotate(-7deg) scale(1.06);
+  box-shadow: 0 0 18px rgba(245, 185, 66, 0.32);
+}
+
+/* TEXT */
+.tw-statusbar-text {
+  color: #f2f5fa;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  transition: color 0.3s ease;
+}
+
+.tw-statusbar-item:hover .tw-statusbar-text {
+  color: #f5b942;
+}
+
+/* DOT */
+.tw-statusbar-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: #f5b942;
+  box-shadow: 0 0 12px rgba(245, 185, 66, 0.6);
+  animation: twStatusDotPulse 2.4s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tw-statusbar-item:hover .tw-statusbar-dot {
+  transform: scale(1.45);
+  box-shadow: 0 0 18px rgba(245, 185, 66, 0.9);
+}
+
+/* INFINITE ANIMATION */
+@keyframes twInfiniteScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes twStatusDotPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* PAUSE ON HOVER */
+.tw-statusbar:hover .tw-statusbar-track {
+  animation-play-state: paused;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .tw-statusbar {
+    padding: 17px 0;
+  }
+
+  .tw-statusbar-item {
+    padding: 0 9px;
+  }
+
+  .tw-statusbar-card {
+    gap: 11px;
+    padding: 7px 14px 7px 8px;
+    border-radius: 12px;
+  }
+
+  .tw-statusbar-icon {
+    width: 33px;
+    height: 33px;
+    font-size: 13px;
+  }
+
+  .tw-statusbar-text {
+    font-size: 12px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .tw-statusbar-track {
+    animation-duration: 22s;
+  }
+
+  .tw-statusbar-item {
+    padding: 0 7px;
+  }
+
+  .tw-statusbar-text {
+    font-size: 11px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .tw-statusbar-track,
+  .tw-statusbar-dot {
+    animation: none !important;
+  }
+
+  .tw-statusbar-card,
+  .tw-statusbar-icon,
+  .tw-statusbar-text,
+  .tw-statusbar-dot {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1829 @@
+
+/* ==========================================
+   THE BIG WHALE SHOW - CONTACT PAGE
+   Premium Black / Royal Blue / Gold Theme
+========================================== */
+
+.tw-contact-page {
+  --black: #080b11;
+  --dark: #0c111b;
+  --dark-blue: #101b2d;
+  --royal: #168cff;
+  --royal-light: #48a5ff;
+  --gold: #f5b942;
+  --gold-light: #ffd477;
+  --white: #f2f5fa;
+  --soft-white: #c5cedb;
+  --muted: #929eaf;
+  --border: rgba(255, 255, 255, 0.10);
+  --card: #111925;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  font-family: "DM Sans", sans-serif;
+}
+
+.tw-contact-page *,
+.tw-contact-page *::before,
+.tw-contact-page *::after {
+  box-sizing: border-box;
+}
+
+.tw-contact-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tw-contact-page button,
+.tw-contact-page input,
+.tw-contact-page textarea,
+.tw-contact-page select {
+  font: inherit;
+}
+
+.tw-contact-container {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ==========================================
+   COMMON HEADINGS
+========================================== */
+
+.tw-contact-label {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tw-contact-heading {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.tw-contact-heading h2 {
+  margin: 0;
+  color: var(--white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4vw, 49px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.tw-contact-heading h2 span {
+  color: var(--royal-light);
+}
+
+.tw-contact-heading p {
+  max-width: 570px;
+  margin: 17px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.tw-contact-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 45px 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 76% 45%, rgba(22, 140, 255, 0.20), transparent 35%),
+    radial-gradient(circle at 12% 100%, rgba(245, 185, 66, 0.07), transparent 32%),
+    linear-gradient(120deg, #080b11, #101b2d 58%, #080d17);
+}
+
+.tw-contact-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+
+.tw-contact-glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.tw-contact-glow.glow-one {
+  top: -130px;
+  right: 12%;
+  width: 350px;
+  height: 350px;
+  background: rgba(22, 140, 255, 0.13);
+  animation: contactGlow 8s ease-in-out infinite alternate;
+}
+
+.tw-contact-glow.glow-two {
+  bottom: -160px;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(245, 185, 66, 0.09);
+  animation: contactGlow 9s ease-in-out infinite alternate-reverse;
+}
+
+.tw-contact-hero-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+}
+
+.tw-contact-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 55%;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 620px;
+}
+
+.tw-contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  margin-bottom: 26px;
+  border: 1px solid rgba(245, 185, 66, 0.28);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--soft-white);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.tw-live-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: contactPulse 1.8s infinite;
+}
+
+.tw-contact-hero-content h1 {
+  margin: 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(44px, 5.4vw, 69px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  text-align: left;
+}
+
+.tw-contact-hero-content h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.tw-contact-hero-content > p {
+  max-width: 510px;
+  margin: 24px 0 30px;
+  color: var(--soft-white);
+  font-size: 15px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.tw-contact-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.tw-contact-btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.tw-contact-btn.primary {
+  background: var(--gold);
+  color: #11151d;
+  box-shadow: 0 9px 25px rgba(245, 185, 66, 0.13);
+}
+
+.tw-contact-btn.primary:hover {
+  transform: translateY(-4px);
+  background: var(--gold-light);
+  box-shadow: 0 14px 28px rgba(245, 185, 66, 0.22);
+}
+
+.tw-contact-btn.secondary {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+}
+
+.tw-contact-btn.secondary:hover {
+  transform: translateY(-4px);
+  border-color: var(--royal);
+  color: var(--royal-light);
+}
+
+.tw-contact-trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  color: var(--soft-white);
+  font-size: 11px;
+}
+
+.tw-contact-trust > span {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(245, 185, 66, 0.4);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+/* ==========================================
+   HERO VISUAL
+========================================== */
+
+.tw-contact-hero-visual {
+  position: relative;
+  display: flex;
+  flex: 1 1 45%;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 430px;
+  perspective: 1000px;
+}
+
+.tw-contact-orbit {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(22, 140, 255, 0.24);
+  border-radius: 50%;
+  transform: rotateX(65deg) rotateZ(-25deg);
+}
+
+.tw-contact-orbit.orbit-one {
+  animation: contactOrbit 22s linear infinite;
+}
+
+.tw-contact-orbit.orbit-two {
+  width: 300px;
+  height: 300px;
+  border-color: rgba(245, 185, 66, 0.20);
+  animation: contactOrbit 27s linear infinite reverse;
+}
+
+.tw-contact-visual-card {
+  position: relative;
+  z-index: 2;
+  width: min(370px, 100%);
+  min-height: 345px;
+  padding: 27px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(35, 65, 105, 0.55), rgba(12, 19, 31, 0.85));
+  box-shadow:
+    0 35px 80px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  transform: rotateY(-8deg) rotateX(5deg);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.tw-contact-visual-card:hover {
+  transform: rotateY(0) rotateX(0) translateY(-8px);
+  box-shadow: 0 45px 90px rgba(0, 0, 0, 0.48);
+}
+
+.tw-visual-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tw-visual-top strong {
+  color: var(--soft-white);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.tw-visual-top > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.tw-visual-top i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.tw-visual-main-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 38px auto 20px;
+  border: 1px solid rgba(245, 185, 66, 0.4);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffd477, #d99b28);
+  color: #101722;
+  font-size: 32px;
+  box-shadow: 0 15px 35px rgba(245, 185, 66, 0.17);
+  animation: contactIconFloat 4s ease-in-out infinite;
+}
+
+.tw-visual-caption {
+  display: block;
+  color: #aabbd0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-align: center;
+}
+
+.tw-contact-visual-card h2 {
+  margin: 9px 0 20px;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tw-contact-visual-card h2 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.tw-visual-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tw-visual-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 16px;
+  color: var(--soft-white);
+  font-size: 10px;
+}
+
+.tw-float-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 13px;
+  background: rgba(13, 25, 43, 0.94);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  animation: contactFloat 4s ease-in-out infinite;
+}
+
+.tw-float-card.float-top {
+  top: 45px;
+  right: -12px;
+}
+
+.tw-float-card.float-bottom {
+  bottom: 38px;
+  left: -18px;
+  animation-delay: -2s;
+}
+
+.tw-float-card > span {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(22, 140, 255, 0.15);
+  color: var(--royal-light);
+}
+
+.tw-float-card strong,
+.tw-float-card small {
+  display: block;
+}
+
+.tw-float-card strong {
+  color: var(--white);
+  font-size: 11px;
+}
+
+.tw-float-card small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+/* ==========================================
+   CONTACT INFORMATION
+========================================== */
+
+.tw-contact-info-section {
+  padding: 40px 0;
+  background: var(--black);
+}
+
+.tw-contact-info-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.tw-contact-info-card {
+  position: relative;
+  flex: 1 1 calc(25% - 18px);
+  min-width: 210px;
+  min-height: 220px;
+  padding: 26px 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #141e2d, #0e1520);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  animation: contactFadeUp 0.65s ease both;
+  animation-delay: calc(var(--card-index, 0) * 90ms);
+}
+
+.tw-contact-info-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(22, 140, 255, 0.55);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+}
+
+.tw-info-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 13px;
+  background: rgba(22, 140, 255, 0.13);
+  color: var(--royal-light);
+  font-size: 18px;
+  transition: 0.3s ease;
+}
+
+.tw-contact-info-card:hover .tw-info-icon {
+  background: var(--gold);
+  color: #11151d;
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.tw-info-label {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.tw-contact-info-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 9px 0 6px;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.tw-contact-info-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.tw-info-decoration {
+  position: absolute;
+  right: -30px;
+  bottom: -38px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(22, 140, 255, 0.09);
+  transition: transform 0.4s ease;
+}
+
+.tw-contact-info-card:hover .tw-info-decoration {
+  transform: scale(1.5);
+}
+
+/* ==========================================
+   CONTACT FORM SECTION
+========================================== */
+
+.tw-contact-form-section {
+  padding: 35px 0;
+  background: #0c121d;
+}
+
+.tw-contact-form-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 70px;
+}
+
+.tw-contact-form-intro {
+  position: sticky;
+  top: 110px;
+  flex: 0 0 38%;
+}
+
+.tw-contact-form-intro h2 {
+  margin: 0;
+  color: var(--white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 4vw, 49px);
+  line-height: 1.16;
+}
+
+.tw-contact-form-intro h2 span {
+  color: var(--royal-light);
+}
+
+.tw-contact-form-intro > p {
+  margin: 22px 0 27px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.tw-contact-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tw-contact-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--soft-white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tw-contact-benefits svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #101722;
+  font-size: 10px;
+}
+
+.tw-contact-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 35px;
+  padding: 19px;
+  border: 1px solid rgba(22, 140, 255, 0.2);
+  border-radius: 13px;
+  background: rgba(22, 140, 255, 0.06);
+}
+
+.tw-contact-note > span {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--royal);
+  color: #fff;
+}
+
+.tw-contact-note strong {
+  color: var(--white);
+  font-size: 12px;
+}
+
+.tw-contact-note p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* FORM CARD */
+
+.tw-contact-form-card {
+  flex: 1 1 62%;
+  min-width: 0;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #151f2e, #101722);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.22);
+  transition: box-shadow 0.35s ease;
+}
+
+.tw-contact-form-card:hover {
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.32);
+}
+
+.tw-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 23px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tw-form-heading > div:first-child > span {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.tw-form-heading h3 {
+  margin: 8px 0 0;
+  color: var(--white);
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.tw-form-heading-icon {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(22, 140, 255, 0.16);
+  color: var(--royal-light);
+}
+
+.tw-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.tw-form-row {
+  display: flex;
+  gap: 17px;
+}
+
+.tw-form-field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.tw-form-field label {
+  color: var(--soft-white);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.tw-form-field input,
+.tw-form-field select,
+.tw-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  outline: none;
+  background: #0b121d;
+  color: var(--white);
+  font-size: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.tw-form-field input,
+.tw-form-field select {
+  height: 49px;
+  padding: 0 14px;
+}
+
+.tw-form-field textarea {
+  min-height: 125px;
+  padding: 14px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.tw-form-field input::placeholder,
+.tw-form-field textarea::placeholder {
+  color: #758397;
+}
+
+.tw-form-field select option {
+  background: #101722;
+  color: var(--white);
+}
+
+.tw-form-field input:focus,
+.tw-form-field select:focus,
+.tw-form-field textarea:focus {
+  border-color: var(--royal);
+  background: #101a29;
+  box-shadow: 0 0 0 4px rgba(22, 140, 255, 0.12);
+}
+
+/* FORM VALIDATION */
+
+.tw-field-error {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  color: #ff7777;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tw-form-field input:has(+ .tw-field-error),
+.tw-form-field select:has(+ .tw-field-error),
+.tw-form-field textarea:has(+ .tw-field-error) {
+  border-color: #ff5555;
+}
+
+/* SUBMIT BUTTON */
+
+.tw-contact-submit {
+  width: 100%;
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--royal);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tw-contact-submit svg {
+  color: var(--gold);
+}
+
+.tw-contact-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background: #0878e7;
+  box-shadow: 0 12px 24px rgba(22, 140, 255, 0.2);
+}
+
+.tw-contact-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.tw-contact-submit:disabled:hover {
+  background: var(--royal);
+}
+
+.tw-submit-spinner {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: twSpinner 0.7s linear infinite;
+}
+
+.tw-form-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.tw-form-note svg {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+/* EMAIL ERROR MESSAGE */
+
+.tw-email-error {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 85, 85, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 85, 85, 0.08);
+  color: #ff7777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   EMAILJS SUCCESS SCREEN
+========================================== */
+
+.tw-form-success-screen {
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 25px;
+  text-align: center;
+  animation: twSuccessAppear 0.5s ease both;
+}
+
+.tw-success-icon {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  border: 1px solid rgba(245, 185, 66, 0.4);
+  border-radius: 50%;
+  background: rgba(245, 185, 66, 0.12);
+  color: var(--gold);
+  font-size: 38px;
+  box-shadow: 0 0 35px rgba(245, 185, 66, 0.12);
+}
+
+.tw-success-label {
+  margin-bottom: 12px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tw-form-success-screen h3 {
+  margin: 0 0 14px;
+  color: var(--white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.tw-form-success-screen > p {
+  max-width: 440px;
+  margin: 0 auto;
+  color: var(--soft-white);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.tw-success-timer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.tw-success-timer span {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: contactPulse 1.5s infinite;
+}
+
+/* ==========================================
+   FAQ SECTION
+========================================== */
+
+.tw-contact-faq-section {
+  width: 100%;
+  padding: 45px 0;
+  background: var(--black);
+}
+
+.tw-contact-faq-heading {
+  max-width: 720px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.tw-contact-faq-heading h2 {
+  margin: 0;
+  color: var(--white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4vw, 49px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tw-contact-faq-heading h2 span {
+  display: block;
+  margin-top: 5px;
+  color: var(--royal-light);
+  font-style: italic;
+}
+
+.tw-contact-faq-heading p {
+  max-width: 570px;
+  margin: 17px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.tw-contact-faq-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 35px;
+}
+
+/* FAQ SIDEBAR */
+
+.tw-contact-faq-sidebar {
+  flex: 0 0 32%;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(245, 185, 66, 0.12), transparent 40%),
+    linear-gradient(145deg, #14243a, #0c1421);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.tw-faq-help-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  border-radius: 16px;
+  background: var(--gold);
+  color: #101722;
+  font-family: "Playfair Display", serif;
+  font-size: 35px;
+  font-weight: 700;
+  transform: rotate(-5deg);
+}
+
+.tw-contact-faq-sidebar > span {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.tw-contact-faq-sidebar h3 {
+  margin: 12px 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+}
+
+.tw-contact-faq-sidebar p {
+  margin: 0;
+  color: var(--soft-white);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.tw-contact-faq-sidebar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 25px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  transition: gap 0.3s ease;
+}
+
+.tw-contact-faq-sidebar a:hover {
+  gap: 17px;
+}
+
+/* FAQ LIST */
+
+.tw-contact-faq-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.tw-faq-item {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #111925;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.tw-faq-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(22, 140, 255, 0.45);
+}
+
+.tw-faq-item.active {
+  border-color: rgba(22, 140, 255, 0.55);
+  background: #121f30;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.tw-faq-question {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 20px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tw-faq-number {
+  flex: 0 0 25px;
+  color: var(--gold);
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tw-faq-question-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.tw-faq-toggle {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(22, 140, 255, 0.14);
+  color: var(--royal-light);
+  font-size: 10px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.tw-faq-item.active .tw-faq-toggle {
+  background: var(--gold);
+  color: #101722;
+  transform: rotate(180deg);
+}
+
+/* FAQ ANSWER */
+
+.tw-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.tw-faq-answer.open {
+  grid-template-rows: 1fr;
+}
+
+.tw-faq-answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tw-faq-answer p {
+  margin: 0;
+  padding: 0 55px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   AUDIENCE SECTION
+========================================== */
+
+.tw-contact-audience-section {
+  padding: 35px 0;
+  background: var(--black);
+}
+
+.tw-contact-audience-grid {
+  display: flex;
+  gap: 22px;
+}
+
+.tw-audience-card {
+  position: relative;
+  flex: 1 1 50%;
+  min-width: 0;
+  min-height: 290px;
+  padding: 34px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #141e2d, #0e1520);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.17);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tw-audience-card:hover {
+  transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.32);
+}
+
+.tw-audience-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  border-radius: 15px;
+  background: rgba(22, 140, 255, 0.15);
+  color: var(--royal-light);
+  font-size: 22px;
+  transition: transform 0.35s ease;
+}
+
+.tw-audience-card:hover .tw-audience-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.tw-audience-card > span {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.tw-audience-card h3 {
+  margin: 9px 0 12px;
+  color: var(--white);
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+}
+
+.tw-audience-card p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.tw-audience-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  color: var(--royal-light);
+  font-size: 12px;
+  font-weight: 800;
+  transition: gap 0.3s ease;
+}
+
+.tw-audience-card a:hover {
+  gap: 16px;
+}
+
+.tw-audience-card.featured {
+  border-color: rgba(22, 140, 255, 0.45);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(245, 185, 66, 0.10), transparent 35%),
+    linear-gradient(145deg, #142943, #0d1727);
+}
+
+.tw-audience-card.featured .tw-audience-icon {
+  background: var(--gold);
+  color: #101722;
+}
+
+.tw-audience-card.featured > span,
+.tw-audience-card.featured a {
+  color: var(--gold);
+}
+
+.tw-audience-card.featured h3 {
+  color: #fff;
+}
+
+.tw-audience-card.featured p {
+  color: var(--soft-white);
+}
+
+/* ==========================================
+   FINAL CTA
+========================================== */
+
+.tw-contact-cta-section {
+  padding: 25px 0 100px;
+  background: var(--black);
+}
+
+.tw-contact-cta {
+  position: relative;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 30px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(22, 140, 255, 0.25);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.13), transparent 30%),
+    radial-gradient(circle at 10% 100%, rgba(22, 140, 255, 0.16), transparent 35%),
+    linear-gradient(120deg, #0c1524, #142b47);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.28);
+}
+
+.tw-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.tw-cta-content > span {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tw-cta-content h2 {
+  margin: 18px 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4.5vw, 50px);
+  line-height: 1.2;
+}
+
+.tw-cta-content h2 em {
+  color: var(--gold);
+}
+
+.tw-cta-content p {
+  margin: 0 auto 27px;
+  color: var(--soft-white);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.tw-cta-content > a {
+  min-height: 51px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 23px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #101722;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tw-cta-content > a:hover {
+  transform: translateY(-4px);
+  background: var(--gold-light);
+  box-shadow: 0 12px 25px rgba(245, 185, 66, 0.2);
+}
+
+.tw-cta-decoration {
+  position: absolute;
+  z-index: -1;
+  right: 45px;
+  bottom: 20px;
+  color: rgba(22, 140, 255, 0.12);
+  font-size: 170px;
+  transform: rotate(-15deg);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes contactPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px rgba(245, 185, 66, 0);
+  }
+}
+
+@keyframes contactFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes contactIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes contactGlow {
+  from {
+    opacity: 0.5;
+    scale: 0.9;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+@keyframes contactOrbit {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes twSuccessAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  .tw-contact-hero-layout {
+    gap: 30px;
+  }
+
+  .tw-contact-visual-card {
+    width: 320px;
+  }
+
+  .tw-contact-form-layout {
+    gap: 38px;
+  }
+
+  .tw-contact-form-card {
+    padding: 27px;
+  }
+
+  .tw-contact-faq-layout {
+    gap: 24px;
+  }
+
+  .tw-contact-faq-sidebar {
+    flex-basis: 30%;
+    padding: 24px;
+  }
+
+  .tw-contact-info-card {
+    flex-basis: calc(50% - 18px);
+  }
+}
+
+/* ==========================================
+   MOBILE / TABLET
+========================================== */
+
+@media (max-width: 768px) {
+  .tw-contact-container {
+    width: min(calc(100% - 36px), 600px);
+  }
+
+  .tw-contact-hero {
+    min-height: auto;
+    padding: 40px 0 25px;
+  }
+
+  .tw-contact-hero-layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+  }
+
+  .tw-contact-hero-content {
+    max-width: 100%;
+  }
+
+  .tw-contact-hero-content h1 {
+    font-size: clamp(42px, 9vw, 60px);
+  }
+
+  .tw-contact-hero-visual {
+    width: 100%;
+    min-height: 410px;
+  }
+
+  .tw-contact-visual-card {
+    width: min(360px, 85%);
+  }
+
+  .tw-float-card.float-top {
+    right: 0;
+  }
+
+  .tw-float-card.float-bottom {
+    left: 0;
+  }
+
+  .tw-contact-info-section,
+  .tw-contact-form-section,
+  .tw-contact-faq-section,
+  .tw-contact-audience-section {
+    padding: 25px 0;
+  }
+
+  .tw-contact-form-layout {
+    flex-direction: column;
+    gap: 38px;
+  }
+
+  .tw-contact-form-intro {
+    position: static;
+    width: 100%;
+  }
+
+  .tw-contact-form-card {
+    width: 100%;
+  }
+
+  .tw-contact-faq-layout {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .tw-contact-faq-sidebar {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .tw-contact-faq-list {
+    width: 100%;
+  }
+
+  .tw-contact-audience-grid {
+    flex-direction: column;
+  }
+
+  .tw-audience-card {
+    width: 100%;
+  }
+
+  .tw-contact-cta-section {
+    padding: 15px 0 75px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+  .tw-contact-container {
+    width: calc(100% - 32px);
+  }
+
+  .tw-contact-hero {
+    padding: 30px 0 25px;
+  }
+
+  .tw-contact-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.1px;
+  }
+
+  .tw-contact-hero-content h1 {
+    font-size: 42px;
+    letter-spacing: -1.2px;
+  }
+
+  .tw-contact-hero-content > p {
+    font-size: 13px;
+  }
+
+  .tw-contact-hero-buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tw-contact-btn {
+    width: 100%;
+  }
+
+  .tw-contact-trust {
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+  .tw-contact-hero-visual {
+    min-height: 360px;
+  }
+
+  .tw-contact-visual-card {
+    width: 88%;
+    min-height: 315px;
+    padding: 22px;
+  }
+
+  .tw-contact-visual-card h2 {
+    font-size: 25px;
+  }
+
+  .tw-visual-main-icon {
+    width: 65px;
+    height: 65px;
+    margin: 30px auto 18px;
+  }
+
+  .tw-contact-orbit {
+    width: 300px;
+    height: 300px;
+  }
+
+  .tw-contact-orbit.orbit-two {
+    width: 245px;
+    height: 245px;
+  }
+
+  .tw-float-card {
+    padding: 10px;
+  }
+
+  .tw-float-card.float-top {
+    top: 5px;
+    right: 0;
+  }
+
+  .tw-float-card.float-bottom {
+    bottom: 5px;
+    left: 0;
+  }
+
+  .tw-float-card > span {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tw-float-card strong {
+    font-size: 9px;
+  }
+
+  .tw-contact-heading h2,
+  .tw-contact-form-intro h2,
+  .tw-contact-faq-heading h2 {
+    font-size: 34px;
+  }
+
+  .tw-contact-heading p,
+  .tw-contact-faq-heading p {
+    font-size: 12px;
+  }
+
+  .tw-contact-info-grid {
+    flex-direction: column;
+  }
+
+  .tw-contact-info-card {
+    width: 100%;
+    min-height: 185px;
+  }
+
+  .tw-contact-form-card {
+    padding: 22px 16px;
+    border-radius: 14px;
+  }
+
+  .tw-form-heading h3 {
+    font-size: 21px;
+  }
+
+  .tw-form-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tw-form-field input,
+  .tw-form-field select {
+    height: 47px;
+  }
+
+  .tw-contact-faq-sidebar {
+    padding: 25px 22px;
+  }
+
+  .tw-faq-question {
+    min-height: 70px;
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .tw-faq-number {
+    flex-basis: 22px;
+    font-size: 12px;
+  }
+
+  .tw-faq-question-text {
+    font-size: 11px;
+  }
+
+  .tw-faq-toggle {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+  }
+
+  .tw-faq-answer p {
+    padding: 0 43px 18px;
+    font-size: 11px;
+  }
+
+  .tw-audience-card {
+    min-height: 270px;
+    padding: 26px 22px;
+  }
+
+  .tw-audience-card h3 {
+    font-size: 24px;
+  }
+
+  .tw-contact-cta {
+    min-height: 320px;
+    padding: 48px 17px;
+    border-radius: 15px;
+  }
+
+  .tw-cta-content h2 {
+    font-size: 32px;
+  }
+
+  .tw-cta-content p {
+    font-size: 11px;
+  }
+
+  .tw-cta-content > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .tw-cta-decoration {
+    right: -15px;
+    bottom: 0;
+    font-size: 90px;
+  }
+
+  .tw-form-success-screen {
+    min-height: 370px;
+    padding: 25px 10px;
+  }
+
+  .tw-success-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 30px;
+  }
+
+  .tw-form-success-screen > p {
+    font-size: 12px;
+  }
+
+  .tw-success-timer {
+    font-size: 9px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-contact-page *,
+  .tw-contact-page *::before,
+  .tw-contact-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

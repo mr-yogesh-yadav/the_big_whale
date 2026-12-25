@@ -1,0 +1,674 @@
+
+/* ==================================
+   HOW IT WORKS PAGE
+   BLACK + ROYAL BLUE + GOLD THEME
+================================== */
+
+.tw-how-page {
+  --how-bg: #080b11;
+  --how-bg-soft: #0d1420;
+  --how-card: #111a28;
+  --how-card-hover: #152236;
+  --how-blue: #168cff;
+  --how-blue-light: #55adff;
+  --how-gold: #f5b942;
+  --how-white: #f2f5fa;
+  --how-muted: #a5afbf;
+  --how-border: rgba(255, 255, 255, 0.09);
+
+  width: 100%;
+  overflow: clip;
+  background: var(--how-bg);
+  color: var(--how-white);
+  font-family: "DM Sans", sans-serif;
+}
+
+.tw-how-container {
+  width: min(1180px, 90%);
+  margin: 0 auto;
+}
+
+.tw-how-page h1,
+.tw-how-page h2,
+.tw-how-page h3 {
+  font-family: "Playfair Display", serif;
+}
+
+.tw-how-page a {
+  text-decoration: none;
+}
+
+/* ==================================
+   HERO
+================================== */
+
+.tw-how-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 40px 0 35px;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(22, 140, 255, 0.15),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(245, 185, 66, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #080b11, #0c1421);
+}
+
+.tw-how-hero-glow {
+  position: absolute;
+  right: -130px;
+  top: 50px;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: rgba(22, 140, 255, 0.15);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.tw-how-eyebrow,
+.tw-how-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--how-blue-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.tw-how-eyebrow > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--how-gold);
+  box-shadow: 0 0 12px rgba(245, 185, 66, 0.6);
+}
+
+.tw-how-hero h1 {
+  margin: 28px 0 20px;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -2px;
+  color: var(--how-white);
+}
+
+.tw-how-hero h1 span,
+.tw-how-intro h2 span,
+.tw-how-why h2 span,
+.tw-how-cta h2 span {
+  color: var(--how-gold);
+}
+
+.tw-how-hero-subheading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tw-how-hero-subheading > p {
+  max-width: 650px;
+  color: var(--how-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.tw-how-hero-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.tw-how-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 25px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.tw-how-btn.primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #168cff, #0864c5);
+  border: 1px solid rgba(85, 173, 255, 0.4);
+  box-shadow: 0 8px 25px rgba(22, 140, 255, 0.18);
+}
+
+.tw-how-btn.primary:hover {
+  background: linear-gradient(135deg, #329dff, #168cff);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(22, 140, 255, 0.3);
+}
+
+.tw-how-btn.secondary {
+  color: var(--how-gold);
+  border: 1px solid rgba(245, 185, 66, 0.4);
+  background: rgba(245, 185, 66, 0.04);
+}
+
+.tw-how-btn.secondary:hover {
+  color: #080b11;
+  border-color: var(--how-gold);
+  background: var(--how-gold);
+  transform: translateY(-3px);
+}
+
+.tw-how-hero-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 65px;
+}
+
+.tw-how-hero-stats > div:not(.tw-how-stat-line) {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--how-white);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tw-how-hero-stats svg {
+  color: var(--how-gold);
+  font-size: 18px;
+}
+
+.tw-how-stat-line {
+  width: 1px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ==================================
+   INTRO
+================================== */
+
+.tw-how-intro {
+  padding: 30px 0 25px;
+  text-align: center;
+  background: #0b111b;
+}
+
+.tw-how-intro h2 {
+  margin: 18px 0;
+  color: var(--how-white);
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.2;
+}
+
+.tw-how-intro p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--how-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==================================
+   JOURNEY SECTIONS
+================================== */
+
+.tw-how-journey {
+  position: relative;
+  padding: 35px 0 40px;
+  background: #080b11;
+}
+
+.tw-how-journey.investor {
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(22, 140, 255, 0.07),
+      transparent 35%
+    ),
+    #0c1420;
+}
+
+.tw-how-journey-heading {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 45px;
+}
+
+.tw-how-journey-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 65px;
+  height: 65px;
+  border-radius: 16px;
+  color: var(--how-gold);
+  background: rgba(245, 185, 66, 0.1);
+  border: 1px solid rgba(245, 185, 66, 0.2);
+  font-size: 25px;
+}
+
+.tw-how-journey-heading h2 {
+  margin: 8px 0;
+  color: var(--how-white);
+  font-size: 35px;
+}
+
+.tw-how-journey-heading p {
+  margin: 0;
+  color: var(--how-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==================================
+   STEPS
+================================== */
+
+.tw-how-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.tw-how-steps > .reveal {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tw-how-step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 290px;
+  padding: 25px 22px;
+  border: 1px solid var(--how-border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #111a28, #0d1420);
+  transition: 0.35s ease;
+  overflow: hidden;
+}
+
+.tw-how-step-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--how-blue), var(--how-gold));
+  transition: width 0.4s ease;
+}
+
+.tw-how-step-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(22, 140, 255, 0.45);
+  background: linear-gradient(145deg, #152236, #101a29);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(22, 140, 255, 0.07);
+}
+
+.tw-how-step-card:hover::before {
+  width: 100%;
+}
+
+.tw-how-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.tw-how-step-top > span {
+  display: none;
+  color: rgba(245, 185, 66, 0.5);
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+}
+
+.tw-how-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  color: var(--how-blue-light);
+  background: rgba(22, 140, 255, 0.12);
+  border: 1px solid rgba(22, 140, 255, 0.18);
+  font-size: 19px;
+  transition: 0.3s ease;
+}
+
+.tw-how-step-card:hover .tw-how-step-icon {
+  color: var(--how-gold);
+  background: rgba(245, 185, 66, 0.1);
+  border-color: rgba(245, 185, 66, 0.3);
+  transform: translateY(-3px);
+}
+
+.tw-how-step-card h3 {
+  margin: 0 0 12px;
+  color: var(--how-white);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.tw-how-step-card > p {
+  margin: 0;
+  color: var(--how-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.tw-how-step-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 25px;
+  color: var(--how-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.tw-how-step-bottom svg {
+  font-size: 14px;
+  color: var(--how-blue-light);
+  transition: 0.3s ease;
+}
+
+.tw-how-step-card:hover .tw-how-step-bottom svg {
+  transform: translateX(5px);
+  color: var(--how-gold);
+}
+
+/* ==================================
+   WHY SECTION
+================================== */
+
+.tw-how-why {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(22, 140, 255, 0.15),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #0d1726, #080b11);
+  border-top: 1px solid rgba(22, 140, 255, 0.12);
+  border-bottom: 1px solid rgba(22, 140, 255, 0.12);
+}
+
+.tw-how-why-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 70px;
+}
+
+.tw-how-why-left {
+  flex: 1;
+}
+
+.tw-how-why .tw-how-label {
+  color: var(--how-gold);
+}
+
+.tw-how-why h2 {
+  margin: 22px 0;
+  color: var(--how-white);
+  font-size: clamp(35px, 4vw, 53px);
+  line-height: 1.2;
+}
+
+.tw-how-why-left > p {
+  max-width: 460px;
+  color: #aab6c6;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.tw-how-why-points {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.tw-how-why-points > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.tw-how-why-points > div > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--how-gold);
+  background: rgba(245, 185, 66, 0.12);
+  border: 1px solid rgba(245, 185, 66, 0.2);
+}
+
+.tw-how-why-points h3 {
+  margin: 0 0 8px;
+  color: var(--how-white);
+  font-size: 19px;
+}
+
+.tw-how-why-points p {
+  margin: 0;
+  color: #aab6c6;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==================================
+   CTA
+================================== */
+
+.tw-how-cta {
+  position: relative;
+  z-index: 3;
+  padding: 40px 0;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(22, 140, 255, 0.13),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(245, 185, 66, 0.06),
+      transparent 30%
+    ),
+    #080b11;
+}
+
+.tw-how-cta .tw-how-label {
+  color: var(--how-blue-light);
+}
+
+.tw-how-cta h2 {
+  margin: 20px 0;
+  color: var(--how-white);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.2;
+}
+
+.tw-how-cta p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--how-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.tw-how-cta .tw-how-hero-buttons {
+  justify-content: center;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 1000px) {
+  .tw-how-steps {
+    flex-wrap: wrap;
+  }
+
+  .tw-how-steps > .reveal {
+    flex: 1 1 calc(50% - 20px);
+  }
+
+  .tw-how-why-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .tw-how-hero {
+    min-height: auto;
+    padding: 75px 0 55px;
+  }
+
+  .tw-how-hero h1 {
+    font-size: 43px;
+    letter-spacing: -1px;
+  }
+
+  .tw-how-hero > .tw-how-container > div > p {
+    font-size: 14px;
+  }
+
+  .tw-how-hero-subheading > p {
+    font-size: 14px;
+  }
+
+  .tw-how-hero-stats {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 45px;
+  }
+
+  .tw-how-stat-line {
+    display: none;
+  }
+
+  .tw-how-intro {
+    padding: 35px 0 25px;
+  }
+
+  .tw-how-journey {
+    padding: 35px 0;
+  }
+
+  .tw-how-journey-heading {
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .tw-how-journey-heading h2 {
+    font-size: 28px;
+  }
+
+  .tw-how-steps {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tw-how-steps > .reveal {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .tw-how-step-card {
+    min-height: 250px;
+  }
+
+  .tw-how-why {
+    padding: 65px 0;
+  }
+
+  .tw-how-why-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .tw-how-why-points {
+    width: 100%;
+  }
+
+  .tw-how-cta {
+    padding: 65px 0;
+  }
+
+  .tw-how-btn {
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .tw-how-hero h1 {
+    font-size: 36px;
+  }
+
+  .tw-how-hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tw-how-journey-heading h2 {
+    font-size: 24px;
+  }
+
+  .tw-how-step-card {
+    padding: 22px 18px;
+  }
+}
+
+/* ==================================
+   REDUCED MOTION
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-how-page *,
+  .tw-how-page *::before,
+  .tw-how-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

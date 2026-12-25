@@ -1,0 +1,480 @@
+/* BusinessFundingForm.css */
+
+.bf-form,
+.bf-form * {
+  box-sizing: border-box;
+}
+
+.bf-form {
+  width: 100%;
+  min-width: 0;
+  color: #f2f5fa;
+  font-family: "DM Sans", sans-serif;
+  scroll-margin-top: 100px;
+}
+
+/* Header */
+
+.bf-header {
+  margin-bottom: 24px;
+}
+
+.bf-eyebrow {
+  color: #f5b942;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  margin-bottom: 18px;
+}
+
+/* Progress */
+
+.bf-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #c4cedb;
+  margin-bottom: 8px;
+}
+
+.bf-progress {
+  height: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #263346;
+}
+
+.bf-progress > div {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #168cff,
+    #f5b942
+  );
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+/* Form Title */
+
+.bf-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(23px, 2.6vw, 32px);
+  line-height: 1.25;
+  color: #fff;
+  margin: 0 0 24px;
+}
+
+/* Form Fields */
+
+.bf-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bf-field:has(textarea),
+.bf-field:has(fieldset) {
+  grid-column: 1 / -1;
+}
+
+.bf-field > label,
+.bf-radio-group legend {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2eaf4;
+}
+
+.bf-star {
+  color: #f5b942;
+}
+
+/* Input, Select & Textarea */
+
+.bf-field input:not([type="radio"]),
+.bf-field select,
+.bf-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #344052;
+  border-radius: 11px;
+  background: #0a111c;
+  color: #f2f5fa;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  color-scheme: dark;
+}
+
+.bf-field textarea {
+  resize: vertical;
+}
+
+.bf-field input::placeholder,
+.bf-field textarea::placeholder {
+  color: #8795a8;
+}
+
+.bf-field input:focus,
+.bf-field select:focus,
+.bf-field textarea:focus {
+  border-color: #168cff;
+  box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.16);
+}
+
+/* ==================================
+   BUSINESS CATEGORY DROPDOWN
+================================== */
+
+.bf-category-dropdown {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Dropdown Main Button */
+
+.bf-category-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 14px;
+
+  background: #0a111c;
+  border: 1px solid #344052;
+  border-radius: 11px;
+
+  color: #f2f5fa;
+  font-size: 14px;
+  font-weight: 400;
+
+  cursor: pointer;
+  list-style: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Remove Default Arrow */
+
+.bf-category-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.bf-category-trigger::marker {
+  content: "";
+}
+
+.bf-category-trigger:hover {
+  border-color: #526075;
+}
+
+.bf-category-trigger:focus-visible,
+.bf-category-dropdown[open] .bf-category-trigger {
+  border-color: #168cff;
+  box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.16);
+  outline: none;
+}
+
+/* Placeholder */
+
+.bf-category-placeholder {
+  color: #8795a8;
+}
+
+.bf-category-selected {
+  color: #f2f5fa;
+}
+
+/* Dropdown Arrow */
+
+.bf-category-arrow {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #c4cedb;
+  transition: transform 0.25s ease;
+}
+
+.bf-category-dropdown[open] .bf-category-arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Options Container */
+
+.bf-category-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  z-index: 100;
+
+  background: #101a28;
+
+  border: 1px solid #344052;
+  border-radius: 11px;
+
+  padding: 0;
+
+  /* 4 options × 48px = 192px */
+  max-height: 192px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+  scrollbar-width: thin;
+  scrollbar-color: #526075 #101a28;
+}
+
+/* Individual Category Option */
+
+.bf-category-option {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+
+  padding: 0 14px;
+
+  border: none;
+  border-bottom: 1px solid #263346;
+  border-radius: 0;
+
+  background: transparent;
+
+  color: #e2eaf4;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.bf-category-option:last-child {
+  border-bottom: none;
+}
+
+.bf-category-option:hover {
+  background: #263346;
+  color: #ffffff;
+}
+
+/* Selected Category */
+
+.bf-category-option.bf-category-active {
+  background: rgba(22, 140, 255, 0.18);
+  color: #69b5ff;
+  font-weight: 700;
+}
+
+.bf-category-option:focus-visible {
+  outline: 2px solid #168cff;
+  outline-offset: -2px;
+}
+
+/* Dropdown Scrollbar */
+
+.bf-category-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bf-category-options::-webkit-scrollbar-track {
+  background: #101a28;
+  border-radius: 10px;
+}
+
+.bf-category-options::-webkit-scrollbar-thumb {
+  background: #526075;
+  border-radius: 10px;
+}
+
+.bf-category-options::-webkit-scrollbar-thumb:hover {
+  background: #168cff;
+}
+
+/* Radio Buttons */
+
+.bf-radio-group {
+  border: 1px solid #344052;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 0;
+  min-width: 0;
+}
+
+.bf-radio-group legend {
+  padding: 0 5px;
+}
+
+.bf-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.bf-radio input {
+  accent-color: #168cff;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* Validation Errors */
+
+.bf-error {
+  color: #ff8585;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.bf-field [aria-invalid="true"] {
+  border-color: #ff6464 !important;
+}
+
+/* Form Actions */
+
+.bf-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.bf-actions button,
+.bf-success button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 12px 22px;
+
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.bf-primary {
+  background: #f5b942;
+  border: 1px solid #f5b942;
+  color: #080b11;
+}
+
+.bf-back {
+  background: transparent;
+  border: 1px solid #526075;
+  color: #f2f5fa;
+}
+
+.bf-primary:hover {
+  background: #ffcf6c;
+}
+
+.bf-back:hover {
+  background: #263346;
+}
+
+.bf-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bf-form button:focus-visible,
+.bf-radio input:focus-visible {
+  outline: 2px solid #168cff;
+  outline-offset: 3px;
+}
+
+/* Success Message */
+
+.bf-success {
+  text-align: center;
+  padding: 35px 12px;
+}
+
+.bf-success-icon {
+  font-size: 54px;
+  color: #f5b942;
+}
+
+.bf-success h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: #fff;
+}
+
+.bf-success p {
+  color: #c4cedb;
+  line-height: 1.7;
+}
+
+.bf-success button {
+  margin-top: 14px;
+}
+
+/* Tablet & Mobile */
+
+@media (max-width: 700px) {
+  .bf-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .bf-actions button {
+    flex: 1;
+  }
+
+  .bf-category-options {
+    max-height: 192px;
+  }
+
+  .bf-category-option {
+    font-size: 13px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-form * {
+    transition: none !important;
+  }
+}

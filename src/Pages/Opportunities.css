@@ -1,0 +1,1025 @@
+
+/* =====================================
+   THE BIG WHALE SHOW
+   OPPORTUNITIES PAGE
+   BLACK + ROYAL BLUE + GOLD
+===================================== */
+
+.tw-opportunities-page {
+  --opp-bg: #080b11;
+  --opp-bg-soft: #0d1420;
+  --opp-card: #111a28;
+  --opp-card-hover: #152236;
+  --opp-blue: #168cff;
+  --opp-blue-light: #55adff;
+  --opp-gold: #f5b942;
+  --opp-white: #f2f5fa;
+  --opp-muted: #a5afbf;
+  --opp-border: rgba(255, 255, 255, 0.09);
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--opp-bg);
+  color: var(--opp-white);
+  font-family: "DM Sans", sans-serif;
+}
+
+.tw-opp-container {
+  width: min(1250px, 91%);
+  margin: 0 auto;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.tw-opp-hero {
+  position: relative;
+  padding: 40px 0 30px;
+  background:
+    radial-gradient(
+      circle at 80% 40%,
+      rgba(22, 140, 255, 0.15),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(245, 185, 66, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #080b11, #0d1624);
+}
+
+.tw-opp-hero > .tw-opp-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+}
+
+/* REVEAL WRAPPERS */
+
+.tw-opp-hero > .tw-opp-container > .reveal {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+/* HERO CONTENT */
+
+.tw-opp-hero-content {
+  width: 100%;
+  align-items: flex-start;
+  justify-content: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-opp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 23px;
+  color: var(--opp-blue-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.tw-opp-eyebrow > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--opp-gold);
+  box-shadow: 0 0 0 5px rgba(245, 185, 66, 0.12);
+}
+
+.tw-opp-hero-content h1 {
+  text-align: left;
+  margin: 0;
+  color: var(--opp-white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 4.5vw, 59px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+}
+
+.tw-opp-hero-content h1 span {
+  display: block;
+  color: var(--opp-gold);
+}
+
+.tw-opp-hero-content > p {
+  margin: 9px 0 0;
+  text-align: left;
+  color: var(--opp-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* HERO BUTTONS */
+
+.tw-opp-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 27px;
+}
+
+.tw-opp-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 15px 21px;
+  border: 1px solid var(--opp-blue);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #168cff, #0864c5);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  box-shadow: 0 8px 25px rgba(22, 140, 255, 0.15);
+}
+
+.tw-opp-primary-btn:hover {
+  background: linear-gradient(135deg, #329dff, #168cff);
+  border-color: var(--opp-blue-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(22, 140, 255, 0.28);
+}
+
+.tw-opp-primary-btn svg {
+  color: var(--opp-gold);
+  transition: transform 0.3s ease;
+}
+
+.tw-opp-primary-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.tw-opp-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 21px;
+  border: 1px solid rgba(245, 185, 66, 0.4);
+  border-radius: 7px;
+  color: var(--opp-gold);
+  background: rgba(245, 185, 66, 0.04);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.tw-opp-secondary-btn:hover {
+  border-color: var(--opp-gold);
+  background: var(--opp-gold);
+  color: #080b11;
+  transform: translateY(-3px);
+}
+
+.tw-opp-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  color: var(--opp-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.tw-opp-hero-note svg {
+  flex-shrink: 0;
+  color: var(--opp-gold);
+}
+
+/* =====================================
+   HERO IMAGE ANIMATION AREA
+===================================== */
+
+.tw-opp-cube-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 50%;
+  width: 100%;
+  min-width: 0;
+  padding: 25px 10px;
+}
+
+.tw-opp-cube {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+}
+
+/* 2 X 2 IMAGE LAYOUT */
+
+.tw-opp-motion {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1.38 / 1;
+  margin: auto;
+}
+
+.tw-opp-motion-card {
+  position: absolute;
+  width: 48%;
+  height: 46%;
+  overflow: hidden;
+  border: 4px solid #18263a;
+  border-radius: 14px;
+  background: #111a28;
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(22, 140, 255, 0.08);
+
+  animation-duration: 10s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: left, top;
+}
+
+.tw-opp-motion-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* STARTING POSITIONS */
+
+.card-one {
+  left: 0;
+  top: 0;
+  animation-name: moveCardOne;
+}
+
+.card-two {
+  left: 52%;
+  top: 0;
+  animation-name: moveCardTwo;
+}
+
+.card-three {
+  left: 0;
+  top: 54%;
+  animation-name: moveCardThree;
+}
+
+.card-four {
+  left: 52%;
+  top: 54%;
+  animation-name: moveCardFour;
+}
+
+/* =====================================
+   CARD ANIMATIONS
+===================================== */
+
+@keyframes moveCardOne {
+  0%, 15% {
+    left: 0;
+    top: 0;
+  }
+
+  25%, 40% {
+    left: 52%;
+    top: 0;
+  }
+
+  50%, 65% {
+    left: 52%;
+    top: 54%;
+  }
+
+  75%, 90% {
+    left: 0;
+    top: 54%;
+  }
+
+  100% {
+    left: 0;
+    top: 0;
+  }
+}
+
+@keyframes moveCardTwo {
+  0%, 15% {
+    left: 52%;
+    top: 0;
+  }
+
+  25%, 40% {
+    left: 0;
+    top: 0;
+  }
+
+  50%, 65% {
+    left: 0;
+    top: 54%;
+  }
+
+  75%, 90% {
+    left: 0;
+    top: 0;
+  }
+
+  100% {
+    left: 52%;
+    top: 0;
+  }
+}
+
+@keyframes moveCardThree {
+  0%, 15% {
+    left: 0;
+    top: 54%;
+  }
+
+  25%, 40% {
+    left: 52%;
+    top: 54%;
+  }
+
+  50%, 65% {
+    left: 52%;
+    top: 0;
+  }
+
+  75%, 90% {
+    left: 52%;
+    top: 54%;
+  }
+
+  100% {
+    left: 0;
+    top: 54%;
+  }
+}
+
+@keyframes moveCardFour {
+  0%, 15% {
+    left: 52%;
+    top: 54%;
+  }
+
+  25%, 40% {
+    left: 0;
+    top: 54%;
+  }
+
+  50%, 65% {
+    left: 0;
+    top: 0;
+  }
+
+  75%, 90% {
+    left: 52%;
+    top: 0;
+  }
+
+  100% {
+    left: 52%;
+    top: 54%;
+  }
+}
+
+/* PAUSE ANIMATION ON HOVER */
+
+.tw-opp-cube-area:hover .tw-opp-motion-card {
+  animation-play-state: paused;
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.tw-opp-section-heading {
+  margin: 0 auto 15px;
+  text-align: center;
+}
+
+.tw-opp-section-label {
+  display: inline-block;
+  color: var(--opp-blue-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.tw-opp-section-heading h2 {
+  margin: 12px 0 0;
+  color: var(--opp-white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tw-opp-section-heading h2 span {
+  display: block;
+  color: var(--opp-gold);
+}
+
+.tw-opp-section-heading > p {
+  max-width: 590px;
+  margin: 17px auto 0;
+  color: var(--opp-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   OPPORTUNITY CARDS
+===================================== */
+
+.tw-opp-types {
+  padding: 45px 0;
+  background: #0b111b;
+}
+
+.tw-opp-cards {
+  display: flex;
+  align-items: stretch;
+  gap: 23px;
+}
+
+.tw-opp-cards > .reveal {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tw-opp-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 29px 25px;
+  border: 1px solid var(--opp-border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #111a28, #0d1420);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.tw-opp-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(22, 140, 255, 0.5);
+  background: linear-gradient(145deg, #152236, #101a29);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(22, 140, 255, 0.07);
+}
+
+.tw-opp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.tw-opp-card-number {
+  color: rgba(245, 185, 66, 0.6);
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+.tw-opp-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 12px;
+  background: rgba(22, 140, 255, 0.12);
+  border: 1px solid rgba(22, 140, 255, 0.2);
+  color: var(--opp-blue-light);
+  font-size: 20px;
+  transition: all 0.35s ease;
+}
+
+.tw-opp-card:hover .tw-opp-card-icon {
+  background: rgba(245, 185, 66, 0.12);
+  border-color: rgba(245, 185, 66, 0.3);
+  color: var(--opp-gold);
+  transform: rotate(-7deg);
+}
+
+.tw-opp-card-label {
+  margin-bottom: 12px;
+  color: var(--opp-blue-light);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.tw-opp-card h3 {
+  min-height: 58px;
+  margin: 0 0 14px;
+  color: var(--opp-white);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tw-opp-card-description {
+  min-height: 105px;
+  margin: 0;
+  color: var(--opp-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.tw-opp-card-divider {
+  width: 100%;
+  height: 1px;
+  margin: 22px 0;
+  background: var(--opp-border);
+}
+
+.tw-opp-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0 0 25px;
+  padding: 0;
+  list-style: none;
+}
+
+.tw-opp-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #c0cad8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tw-opp-card li span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba(245, 185, 66, 0.12);
+  color: var(--opp-gold);
+  font-size: 8px;
+}
+
+.tw-opp-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--opp-border);
+  color: var(--opp-white);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.tw-opp-card-link svg {
+  color: var(--opp-gold);
+  transition: transform 0.3s ease;
+}
+
+.tw-opp-card-link:hover {
+  color: var(--opp-blue-light);
+}
+
+.tw-opp-card-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* =====================================
+   BENEFITS
+===================================== */
+
+.tw-opp-benefits {
+  padding: 45px 0;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(22, 140, 255, 0.07),
+      transparent 35%
+    ),
+    #080b11;
+}
+
+.tw-opp-benefit-row {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.tw-opp-benefit-row > .reveal {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tw-opp-benefit-card {
+  width: 100%;
+  padding: 30px 25px;
+  border: 1px solid var(--opp-border);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #111a28, #0d1420);
+  transition: all 0.35s ease;
+}
+
+.tw-opp-benefit-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(22, 140, 255, 0.4);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.tw-opp-benefit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  margin-bottom: 23px;
+  border-radius: 11px;
+  background: rgba(22, 140, 255, 0.12);
+  border: 1px solid rgba(22, 140, 255, 0.2);
+  color: var(--opp-blue-light);
+  font-size: 19px;
+  transition: all 0.3s ease;
+}
+
+.tw-opp-benefit-card:hover .tw-opp-benefit-icon {
+  color: var(--opp-gold);
+  background: rgba(245, 185, 66, 0.1);
+  border-color: rgba(245, 185, 66, 0.25);
+}
+
+.tw-opp-benefit-card h3 {
+  margin: 0 0 12px;
+  color: var(--opp-white);
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.tw-opp-benefit-card p {
+  margin: 0;
+  color: var(--opp-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* =====================================
+   DISCLAIMER
+===================================== */
+
+.tw-opp-disclaimer {
+  padding: 30px 0;
+  background: #080b11;
+}
+
+.tw-opp-disclaimer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 35px 42px;
+  border: 1px solid rgba(245, 185, 66, 0.2);
+  border-left: 4px solid var(--opp-gold);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #111a28, #0d1420);
+}
+
+.tw-opp-disclaimer-inner > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.tw-opp-disclaimer-inner > div > span {
+  color: var(--opp-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.tw-opp-disclaimer-inner h3 {
+  margin: 12px 0;
+  color: var(--opp-white);
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+}
+
+.tw-opp-disclaimer-inner p {
+  max-width: 900px;
+  margin: 0;
+  color: var(--opp-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.tw-opp-disclaimer-icon {
+  flex-shrink: 0;
+  color: var(--opp-blue-light);
+  font-size: 55px;
+}
+
+/* =====================================
+   CTA SECTION
+===================================== */
+
+.tw-opp-cta {
+  padding: 25px 0 40px;
+  background: #080b11;
+}
+
+.tw-opp-cta-inner {
+  position: relative;
+  overflow: hidden;
+  padding: 70px 30px;
+  border: 1px solid rgba(22, 140, 255, 0.25);
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(245, 185, 66, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(22, 140, 255, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(125deg, #101c2d, #080e18);
+  text-align: center;
+}
+
+.tw-opp-cta-inner > span {
+  color: var(--opp-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.tw-opp-cta-inner h2 {
+  margin: 20px 0 15px;
+  color: var(--opp-white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tw-opp-cta-inner p {
+  max-width: 530px;
+  margin: 0 auto 28px;
+  color: var(--opp-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.tw-opp-cta-inner .tw-opp-primary-btn {
+  border-color: var(--opp-gold);
+  background: var(--opp-gold);
+  color: #080b11;
+  box-shadow: 0 8px 25px rgba(245, 185, 66, 0.15);
+}
+
+.tw-opp-cta-inner .tw-opp-primary-btn svg {
+  color: #080b11;
+}
+
+.tw-opp-cta-inner .tw-opp-primary-btn:hover {
+  background: #ffd16d;
+  border-color: #ffd16d;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1050px) {
+  .tw-opp-hero > .tw-opp-container {
+    gap: 25px;
+  }
+
+  .tw-opp-cube-area {
+    padding: 20px 5px;
+  }
+
+  .tw-opp-cards {
+    gap: 15px;
+  }
+
+  .tw-opp-card {
+    padding: 23px 19px;
+  }
+
+  .tw-opp-card h3 {
+    font-size: 20px;
+  }
+
+  .tw-opp-card-description {
+    min-height: 125px;
+  }
+
+  .tw-opp-benefit-row {
+    gap: 15px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+  .tw-opp-container {
+    width: 90%;
+  }
+
+  .tw-opp-hero {
+    padding: 25px 0 35px;
+  }
+
+  .tw-opp-hero > .tw-opp-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 35px;
+  }
+
+  .tw-opp-hero > .tw-opp-container > .reveal {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .tw-opp-hero-content {
+    max-width: 100%;
+  }
+
+  .tw-opp-hero-content h1 {
+    font-size: 42px;
+  }
+
+  .tw-opp-hero-content > p {
+    font-size: 13px;
+  }
+
+  .tw-opp-cube-area {
+    width: 100%;
+    padding: 15px 5px 25px;
+  }
+
+  .tw-opp-cube {
+    max-width: 520px;
+  }
+
+  .tw-opp-motion {
+    width: 100%;
+  }
+
+  .tw-opp-motion-card {
+    border-radius: 9px;
+    border-width: 3px;
+  }
+
+  .tw-opp-types,
+  .tw-opp-benefits {
+    padding: 35px 0;
+  }
+
+  .tw-opp-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .tw-opp-section-heading h2 {
+    font-size: 34px;
+  }
+
+  .tw-opp-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .tw-opp-cards > .reveal {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .tw-opp-card {
+    padding: 27px 24px;
+  }
+
+  .tw-opp-card h3 {
+    min-height: auto;
+    font-size: 24px;
+  }
+
+  .tw-opp-card-description {
+    min-height: auto;
+  }
+
+  .tw-opp-benefit-row {
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .tw-opp-benefit-row > .reveal {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .tw-opp-benefit-card {
+    padding: 25px;
+  }
+
+  .tw-opp-disclaimer {
+    padding: 25px 0;
+  }
+
+  .tw-opp-disclaimer-inner {
+    padding: 27px 23px;
+    gap: 15px;
+  }
+
+  .tw-opp-disclaimer-icon {
+    font-size: 35px;
+  }
+
+  .tw-opp-cta {
+    padding: 15px 0 30px;
+  }
+
+  .tw-opp-cta-inner {
+    padding: 55px 20px;
+  }
+
+  .tw-opp-cta-inner h2 {
+    font-size: 35px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 400px) {
+  .tw-opp-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .tw-opp-hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tw-opp-primary-btn,
+  .tw-opp-secondary-btn {
+    width: 100%;
+  }
+
+  .tw-opp-motion-card {
+    border-radius: 8px;
+    border-width: 2px;
+  }
+
+  .tw-opp-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .tw-opp-disclaimer-inner {
+    align-items: flex-start;
+  }
+
+  .tw-opp-disclaimer-icon {
+    font-size: 27px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-opportunities-page *,
+  .tw-opportunities-page *::before,
+  .tw-opportunities-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
