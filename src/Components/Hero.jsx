@@ -119,7 +119,7 @@ function Hero() {
         </div>
       </div>
 
-      <div className="tw-hero-bottom">
+      {/* <div className="tw-hero-bottom">
         {HERO_PILLARS.map((item, index) => (
           <div className="tw-bottom-group" key={item.num}>
             <div className="tw-bottom-item">
@@ -131,7 +131,7 @@ function Hero() {
             )}
           </div>
         ))}
-      </div>
+      </div> */}
     </section>
   );
 }

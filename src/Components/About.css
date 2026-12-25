@@ -89,7 +89,7 @@
   will-change: transform;
 }
 
-.tw-about-decor {
+/* .tw-about-decor {
   position: absolute;
   z-index: 1;
   width: 196px;
@@ -106,7 +106,7 @@
     )
     rotate(calc(var(--about-p) * 10deg));
   will-change: transform;
-}
+} */
 
 /* YouTube Video Player */
 .tw-about-video {

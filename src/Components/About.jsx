@@ -96,7 +96,7 @@ function About() {
 
       <div className="tw-about-container">
         <div className="tw-about-left">
-          <div className="tw-about-decor" />
+          {/* <div className="tw-about-decor" /> */}
 
           <Reveal
             direction="zoom"
@@ -116,7 +116,7 @@ function About() {
             </div>
           </Reveal>
 
-          <div className="tw-about-floating">
+          {/* <div className="tw-about-floating">
             <div className="tw-about-floating-icon">
               <FaHandshake />
             </div>
@@ -124,7 +124,7 @@ function About() {
               <h3>Stronger Connections</h3>
               <p>Businesses meet potential investors</p>
             </div>
-          </div>
+          </div> */}
         </div>
 
         <div className="tw-about-content">
