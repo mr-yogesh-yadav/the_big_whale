@@ -168,6 +168,23 @@ const STEPS = [
   },
 ];
 
+// Only alphabets and spaces
+const ALPHABET_FIELDS = ["name", "city", "state", "country"];
+
+// Only whole numbers
+const WHOLE_NUMBER_FIELDS = [
+  "employees",
+  "partners",
+  "directors",
+  "investors",
+  "shareholders",
+  "leads",
+  "year",
+];
+
+// Financial fields where negative values are allowed
+const PROFIT_FIELDS = ["grossProfit", "netProfit"];
+
 const initialData = () =>
   Object.fromEntries(
     STEPS.flatMap((step) =>
@@ -179,6 +196,8 @@ const visible = (name, data) =>
   (name !== "otherCategory" || data.category === "Other") &&
   (name !== "loanAmount" || data.hasLoan === "Yes");
 
+// ================= VALIDATION =================
+
 function validateField(field, data) {
   const [name, label, type, required] = field;
 
@@ -186,18 +205,33 @@ function validateField(field, data) {
 
   const value = (data[name] || "").trim();
 
+  // Required validation
   if (!value) {
     return required ? `Please enter ${label}.` : "";
   }
 
+  // Name, City, State, Country
+  if (
+    ALPHABET_FIELDS.includes(name) &&
+    !/^[a-zA-Z]+(?: +[a-zA-Z]+)*$/.test(value)
+  ) {
+    return `${label} should contain alphabets and spaces only.`;
+  }
+
+  // Mobile and WhatsApp number
   if (type === "tel" && !/^[6-9]\d{9}$/.test(value)) {
     return "Enter a valid 10-digit Indian mobile number.";
   }
 
-  if (type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+  // Email validation
+  if (
+    type === "email" &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+  ) {
     return "Enter a valid email address.";
   }
 
+  // Website URL validation
   if (type === "url") {
     try {
       const url = new URL(value);
@@ -213,6 +247,15 @@ function validateField(field, data) {
     }
   }
 
+  // Business name validation
+  if (
+    name === "businessName" &&
+    !/^[a-zA-Z0-9\s&.,'()-]+$/.test(value)
+  ) {
+    return "Enter a valid business name.";
+  }
+
+  // Number and percentage validation
   if (["number", "percent"].includes(type)) {
     const n = Number(value);
 
@@ -220,39 +263,38 @@ function validateField(field, data) {
       return "Enter a valid number.";
     }
 
+    // Whole number validation
+    if (
+      WHOLE_NUMBER_FIELDS.includes(name) &&
+      (!/^\d+$/.test(value) || !Number.isInteger(n))
+    ) {
+      return "Enter a whole number.";
+    }
+
+    // Establishment year validation
     if (
       name === "year" &&
-      (!Number.isInteger(n) ||
+      (
+        !Number.isInteger(n) ||
         n < 1800 ||
-        n > new Date().getFullYear())
+        n > new Date().getFullYear()
+      )
     ) {
       return "Enter a valid establishment year.";
     }
 
+    // Percentage validation
     if (type === "percent" && (n < 0 || n > 100)) {
       return "Enter a percentage from 0 to 100.";
     }
 
+    // Negative values allowed only for profit fields
     if (
       type === "number" &&
-      !["netProfit", "grossProfit"].includes(name) &&
+      !PROFIT_FIELDS.includes(name) &&
       n < 0
     ) {
       return "Enter a non-negative number.";
-    }
-
-    if (
-      [
-        "employees",
-        "partners",
-        "directors",
-        "investors",
-        "shareholders",
-        "leads",
-      ].includes(name) &&
-      !Number.isInteger(n)
-    ) {
-      return "Enter a whole number.";
     }
   }
 
@@ -277,9 +319,54 @@ export default function BusinessFundingForm() {
       block: "start",
     });
 
+  // ================= INPUT REGEX =================
+
   function change(name, value, type) {
+    // Name, City, State, Country:
+    // Only alphabets and spaces
+    if (ALPHABET_FIELDS.includes(name)) {
+      value = value.replace(/[^a-zA-Z ]/g, "");
+    }
+
+    // Mobile and WhatsApp:
+    // Only digits, maximum 10
     if (type === "tel") {
       value = value.replace(/\D/g, "").slice(0, 10);
+    }
+
+    // Business name:
+    // Alphabets, numbers and common symbols
+    if (name === "businessName") {
+      value = value.replace(/[^a-zA-Z0-9\s&.,'()-]/g, "");
+    }
+
+    // Employees, Partners, Directors, Investors,
+    // Shareholders, Leads and Year
+    if (WHOLE_NUMBER_FIELDS.includes(name)) {
+      value = value.replace(/\D/g, "");
+    }
+
+    // Financial amounts and percentages
+    // Allow only digits and one decimal point
+    if (
+      ["number", "percent"].includes(type) &&
+      !WHOLE_NUMBER_FIELDS.includes(name)
+    ) {
+      const allowNegative = PROFIT_FIELDS.includes(name);
+
+      const isNegative = allowNegative && value.startsWith("-");
+
+      value = value.replace(/[^\d.]/g, "");
+
+      const parts = value.split(".");
+
+      if (parts.length > 1) {
+        value = parts[0] + "." + parts.slice(1).join("");
+      }
+
+      if (isNegative) {
+        value = "-" + value;
+      }
     }
 
     setData((prev) => {
@@ -329,64 +416,67 @@ export default function BusinessFundingForm() {
 
     return next;
   }
-async function submit(e) {
-  e.preventDefault();
 
-  if (sendingRef.current) return;
+  // ================= SUBMIT =================
 
-  const issues = checkStep(step);
-  setErrors(issues);
+  async function submit(e) {
+    e.preventDefault();
 
-  if (Object.keys(issues).length) return;
+    if (sendingRef.current) return;
 
-  if (step < STEPS.length - 1) {
-    setStep(step + 1);
-    scrollTop();
-    return;
-  }
+    const issues = checkStep(step);
+    setErrors(issues);
 
-  // Validate all steps before submitting
-  for (let i = 0; i < STEPS.length; i++) {
-    const issues = checkStep(i);
+    if (Object.keys(issues).length) return;
 
-    if (Object.keys(issues).length) {
-      setStep(i);
-      setErrors(issues);
+    if (step < STEPS.length - 1) {
+      setStep(step + 1);
       scrollTop();
       return;
     }
-  }
 
-  sendingRef.current = true;
-  setSending(true);
-  setSendError("");
+    // Validate all steps before submitting
+    for (let i = 0; i < STEPS.length; i++) {
+      const issues = checkStep(i);
 
-  try {
-    const formData = new URLSearchParams();
-
-    Object.entries(FORM_FIELDS).forEach(([name, id]) => {
-      if (visible(name, data) && data[name] !== "") {
-        formData.append(`entry.${id}`, data[name]);
+      if (Object.keys(issues).length) {
+        setStep(i);
+        setErrors(issues);
+        scrollTop();
+        return;
       }
-    });
+    }
 
-    await fetch(GOOGLE_FORM_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData,
-    });
+    sendingRef.current = true;
+    setSending(true);
+    setSendError("");
 
-    setSuccess(true);
-    scrollTop();
-  } catch {
-    setSendError(
-      "Unable to send your enquiry. Please try again."
-    );
-  } finally {
-    sendingRef.current = false;
-    setSending(false);
+    try {
+      const formData = new URLSearchParams();
+
+      Object.entries(FORM_FIELDS).forEach(([name, id]) => {
+        if (visible(name, data) && data[name] !== "") {
+          formData.append(`entry.${id}`, data[name]);
+        }
+      });
+
+      await fetch(GOOGLE_FORM_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData,
+      });
+
+      setSuccess(true);
+      scrollTop();
+    } catch {
+      setSendError(
+        "Unable to send your enquiry. Please try again."
+      );
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
   }
-}
 
   function reset() {
     setData(initialData());
@@ -631,7 +721,8 @@ async function submit(e) {
                                   : undefined
                               }
                               inputMode={
-                                type === "tel"
+                                type === "tel" ||
+                                WHOLE_NUMBER_FIELDS.includes(name)
                                   ? "numeric"
                                   : undefined
                               }
