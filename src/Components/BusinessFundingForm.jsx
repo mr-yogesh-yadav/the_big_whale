@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -21,25 +22,31 @@ const FORM_FIELDS = {
   state: "739858823",
   country: "2100993464",
   website: "1537185200",
+
   businessName: "884442948",
   companyType: "1269621837",
   category: "955071940",
+  otherCategory: "",
   year: "1901420521",
   products: "99488689",
+
   employees: "1045821101",
   partners: "686233053",
   directors: "975174153",
   investors: "33082308",
   hasLoan: "44114933",
   loanAmount: "1440707516",
+
   turnover: "1700113802",
   grossProfit: "2010020457",
   netProfit: "696506084",
   emi: "1016810919",
+
   shareholders: "852863278",
   owners: "295618586",
   founderEquity: "2090055601",
   totalEquity: "1832856492",
+
   leads: "841937535",
 };
 
@@ -62,7 +69,7 @@ const categories = [
   "Other",
 ];
 
-// Each field: [name, label, type, required, options]
+// Field format: [name, label, type, required, options]
 const STEPS = [
   {
     title: "Personal Information",
@@ -81,7 +88,6 @@ const STEPS = [
     title: "Business & Company Profile",
     fields: [
       ["businessName", "Business / Company Name", "text", true],
-
       [
         "companyType",
         "Type of Company",
@@ -96,7 +102,6 @@ const STEPS = [
           "Other",
         ],
       ],
-
       [
         "category",
         "Industry & Business Category",
@@ -104,7 +109,6 @@ const STEPS = [
         true,
         categories,
       ],
-
       ["otherCategory", "Specify Other Category", "text", true],
       ["year", "Year of Establishment", "number", false],
       ["products", "Products & Services Offered", "textarea", false],
@@ -117,7 +121,6 @@ const STEPS = [
       ["partners", "Number of Partners", "number", false],
       ["directors", "Number of Directors", "number", false],
       ["investors", "Number of Existing Investors", "number", false],
-
       [
         "hasLoan",
         "Do you currently have any business loans?",
@@ -125,7 +128,6 @@ const STEPS = [
         true,
         ["Yes", "No"],
       ],
-
       ["loanAmount", "Total Existing Loan Amount (₹)", "number", true],
     ],
   },
@@ -142,21 +144,18 @@ const STEPS = [
     title: "Ownership, Equity & Company Assets",
     fields: [
       ["shareholders", "Total Number of Shareholders", "number", false],
-
       [
         "owners",
         "Each Owner’s Name and Equity Percentage",
         "textarea",
         false,
       ],
-
       [
         "founderEquity",
         "Founder / Owner’s Equity Percentage (%)",
         "percent",
         false,
       ],
-
       ["totalEquity", "Total Equity Distribution (%)", "percent", false],
     ],
   },
@@ -168,10 +167,6 @@ const STEPS = [
   },
 ];
 
-// Only alphabets and spaces
-const ALPHABET_FIELDS = ["name", "city", "state", "country"];
-
-// Only whole numbers
 const WHOLE_NUMBER_FIELDS = [
   "employees",
   "partners",
@@ -182,13 +177,12 @@ const WHOLE_NUMBER_FIELDS = [
   "year",
 ];
 
-// Financial fields where negative values are allowed
 const PROFIT_FIELDS = ["grossProfit", "netProfit"];
 
 const initialData = () =>
   Object.fromEntries(
-    STEPS.flatMap((step) =>
-      step.fields.map(([name]) => [name, ""])
+    STEPS.flatMap((item) =>
+      item.fields.map(([name]) => [name, ""])
     )
   );
 
@@ -196,34 +190,21 @@ const visible = (name, data) =>
   (name !== "otherCategory" || data.category === "Other") &&
   (name !== "loanAmount" || data.hasLoan === "Yes");
 
-// ================= VALIDATION =================
-
 function validateField(field, data) {
-  const [name, label, type, required] = field;
+  const [name, label, type, required, options] = field;
 
   if (!visible(name, data)) return "";
 
-  const value = (data[name] || "").trim();
+  const value = (data[name] ?? "").trim();
 
-  // Required validation
   if (!value) {
     return required ? `Please enter ${label}.` : "";
   }
 
-  // Name, City, State, Country
-  if (
-    ALPHABET_FIELDS.includes(name) &&
-    !/^[a-zA-Z]+(?: +[a-zA-Z]+)*$/.test(value)
-  ) {
-    return `${label} should contain alphabets and spaces only.`;
-  }
-
-  // Mobile and WhatsApp number
   if (type === "tel" && !/^[6-9]\d{9}$/.test(value)) {
     return "Enter a valid 10-digit Indian mobile number.";
   }
 
-  // Email validation
   if (
     type === "email" &&
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
@@ -231,13 +212,12 @@ function validateField(field, data) {
     return "Enter a valid email address.";
   }
 
-  // Website URL validation
   if (type === "url") {
     try {
       const url = new URL(value);
 
       if (
-        !["https:", "http:"].includes(url.protocol) ||
+        !["http:", "https:"].includes(url.protocol) ||
         !url.hostname.includes(".")
       ) {
         return "Enter a valid website URL including https://.";
@@ -247,15 +227,14 @@ function validateField(field, data) {
     }
   }
 
-  // Business name validation
   if (
-    name === "businessName" &&
-    !/^[a-zA-Z0-9\s&.,'()-]+$/.test(value)
+    ["select", "radio"].includes(type) &&
+    options &&
+    !options.includes(value)
   ) {
-    return "Enter a valid business name.";
+    return `Select a valid ${label}.`;
   }
 
-  // Number and percentage validation
   if (["number", "percent"].includes(type)) {
     const n = Number(value);
 
@@ -263,7 +242,6 @@ function validateField(field, data) {
       return "Enter a valid number.";
     }
 
-    // Whole number validation
     if (
       WHOLE_NUMBER_FIELDS.includes(name) &&
       (!/^\d+$/.test(value) || !Number.isInteger(n))
@@ -271,24 +249,17 @@ function validateField(field, data) {
       return "Enter a whole number.";
     }
 
-    // Establishment year validation
     if (
       name === "year" &&
-      (
-        !Number.isInteger(n) ||
-        n < 1800 ||
-        n > new Date().getFullYear()
-      )
+      (n < 1800 || n > new Date().getFullYear())
     ) {
       return "Enter a valid establishment year.";
     }
 
-    // Percentage validation
     if (type === "percent" && (n < 0 || n > 100)) {
       return "Enter a percentage from 0 to 100.";
     }
 
-    // Negative values allowed only for profit fields
     if (
       type === "number" &&
       !PROFIT_FIELDS.includes(name) &&
@@ -319,42 +290,21 @@ export default function BusinessFundingForm() {
       block: "start",
     });
 
-  // ================= INPUT REGEX =================
-
   function change(name, value, type) {
-    // Name, City, State, Country:
-    // Only alphabets and spaces
-    if (ALPHABET_FIELDS.includes(name)) {
-      value = value.replace(/[^a-zA-Z ]/g, "");
-    }
-
-    // Mobile and WhatsApp:
-    // Only digits, maximum 10
     if (type === "tel") {
       value = value.replace(/\D/g, "").slice(0, 10);
     }
 
-    // Business name:
-    // Alphabets, numbers and common symbols
-    if (name === "businessName") {
-      value = value.replace(/[^a-zA-Z0-9\s&.,'()-]/g, "");
-    }
-
-    // Employees, Partners, Directors, Investors,
-    // Shareholders, Leads and Year
     if (WHOLE_NUMBER_FIELDS.includes(name)) {
       value = value.replace(/\D/g, "");
     }
 
-    // Financial amounts and percentages
-    // Allow only digits and one decimal point
     if (
       ["number", "percent"].includes(type) &&
       !WHOLE_NUMBER_FIELDS.includes(name)
     ) {
-      const allowNegative = PROFIT_FIELDS.includes(name);
-
-      const isNegative = allowNegative && value.startsWith("-");
+      const isNegative =
+        PROFIT_FIELDS.includes(name) && value.startsWith("-");
 
       value = value.replace(/[^\d.]/g, "");
 
@@ -370,10 +320,7 @@ export default function BusinessFundingForm() {
     }
 
     setData((prev) => {
-      const next = {
-        ...prev,
-        [name]: value,
-      };
+      const next = { ...prev, [name]: value };
 
       if (name === "category" && value !== "Other") {
         next.otherCategory = "";
@@ -386,15 +333,10 @@ export default function BusinessFundingForm() {
       return next;
     });
 
-    setErrors((prev) => ({
-      ...prev,
-      [name]: "",
-    }));
-
+    setErrors((prev) => ({ ...prev, [name]: "" }));
     setSendError("");
   }
 
-  // Category select hone par dropdown close hoga
   function selectCategory(option) {
     change("category", option, "select");
 
@@ -404,71 +346,131 @@ export default function BusinessFundingForm() {
   }
 
   function checkStep(index) {
-    const next = {};
+    const issues = {};
 
     STEPS[index].fields.forEach((field) => {
       const error = validateField(field, data);
 
       if (error) {
-        next[field[0]] = error;
+        issues[field[0]] = error;
       }
     });
 
-    return next;
+    return issues;
   }
 
-  // ================= SUBMIT =================
-
-  async function submit(e) {
-    e.preventDefault();
-
+  // NEXT BUTTON: Sirf agla step open karega.
+  function handleNext() {
     if (sendingRef.current) return;
+    if (step >= STEPS.length - 1) return;
 
     const issues = checkStep(step);
     setErrors(issues);
 
     if (Object.keys(issues).length) return;
 
-    if (step < STEPS.length - 1) {
-      setStep(step + 1);
-      scrollTop();
-      return;
-    }
+    setSendError("");
+    setStep((prev) => prev + 1);
+    scrollTop();
+  }
 
-    // Validate all steps before submitting
+  // BACK BUTTON: Sirf pichhla step open karega.
+  function handleBack() {
+    if (sendingRef.current) return;
+
+    setStep((prev) => Math.max(0, prev - 1));
+    setErrors({});
+    setSendError("");
+    scrollTop();
+  }
+
+  // FINAL SUBMIT: Sirf Step 6 par data send hoga.
+  async function submit(e) {
+    e.preventDefault();
+
+    if (sendingRef.current) return;
+
+    // Safety check: pehle 5 steps par request nahi jayegi.
+    if (step !== STEPS.length - 1) return;
+
+    setSendError("");
+
+    // Saare 6 steps ki validation.
     for (let i = 0; i < STEPS.length; i++) {
-      const issues = checkStep(i);
+      const stepIssues = checkStep(i);
 
-      if (Object.keys(issues).length) {
+      if (Object.keys(stepIssues).length) {
         setStep(i);
-        setErrors(issues);
+        setErrors(stepIssues);
         scrollTop();
         return;
       }
     }
 
+    setErrors({});
+
+    const allFields = STEPS.flatMap((item) => item.fields);
+
+    // Missing Entry ID hone par submission rok do.
+    const missingFields = allFields.filter(
+      ([name]) =>
+        visible(name, data) &&
+        data[name]?.trim() &&
+        !FORM_FIELDS[name]
+    );
+
+    if (missingFields.length) {
+      setSendError(
+        "Google Form entry ID missing for: " +
+          missingFields.map(([, label]) => label).join(", ") +
+          ". Please contact the form administrator."
+      );
+
+      return;
+    }
+
     sendingRef.current = true;
     setSending(true);
-    setSendError("");
 
     try {
       const formData = new URLSearchParams();
 
-      Object.entries(FORM_FIELDS).forEach(([name, id]) => {
-        if (visible(name, data) && data[name] !== "") {
-          formData.append(`entry.${id}`, data[name]);
-        }
-      });
+      // Saare 6 steps ka data ek request mein collect karo.
+      allFields.forEach(([name]) => {
+        const id = FORM_FIELDS[name];
+        const value = (data[name] ?? "").trim();
 
+        if (!id || !visible(name, data) || !value) return;
+
+        formData.append(`entry.${id}`, value);
+      });
+// Google Form ke sections: 0 se shuru, har section ka number
+formData.append("pageHistory", "0,1,2,3,4,5");
+      // Testing ke liye console.
+      console.log("Submitting all 6 steps:");
+
+      console.table(
+        Array.from(formData.entries()).map(
+          ([entryId, value]) => ({
+            entryId,
+            value,
+          })
+        )
+      );
+
+      // Google Form ko final POST request.
       await fetch(GOOGLE_FORM_URL, {
         method: "POST",
         mode: "no-cors",
         body: formData,
       });
 
+      // no-cors mein Google ka response verify nahi hota.
       setSuccess(true);
       scrollTop();
-    } catch {
+    } catch (error) {
+      console.error("Google Form submission error:", error);
+
       setSendError(
         "Unable to send your enquiry. Please try again."
       );
@@ -493,15 +495,13 @@ export default function BusinessFundingForm() {
         <div className="bf-success" role="status">
           <FaCircleCheck className="bf-success-icon" />
 
-          <h2>Congratulations!</h2>
+          <h2>Enquiry Sent</h2>
+
+          <p>Your business funding enquiry has been sent.</p>
 
           <p>
-            Your business funding enquiry has been submitted successfully.
-          </p>
-
-          <p>
-            Our team will review your details and aim to contact you within 48
-            hours.
+            Our team will review your details and aim to contact
+            you within 48 hours.
           </p>
 
           <button
@@ -539,7 +539,9 @@ export default function BusinessFundingForm() {
             >
               <div
                 style={{
-                  width: `${((step + 1) / STEPS.length) * 100}%`,
+                  width: `${
+                    ((step + 1) / STEPS.length) * 100
+                  }%`,
                 }}
               />
             </div>
@@ -554,22 +556,24 @@ export default function BusinessFundingForm() {
               {STEPS[step].fields
                 .filter(([name]) => visible(name, data))
                 .map((field) => {
-                  const [name, label, type, required, options] = field;
+                  const [
+                    name,
+                    label,
+                    type,
+                    required,
+                    options,
+                  ] = field;
 
                   const common = {
                     id: `bf-${name}`,
                     name,
                     value: data[name],
-
                     onChange: (e) =>
                       change(name, e.target.value, type),
-
                     "aria-invalid": !!errors[name],
-
                     "aria-describedby": errors[name]
                       ? `bf-error-${name}`
                       : undefined,
-
                     required,
                   };
 
@@ -603,7 +607,11 @@ export default function BusinessFundingForm() {
                                 value={option}
                                 checked={data[name] === option}
                                 onChange={(e) =>
-                                  change(name, e.target.value, type)
+                                  change(
+                                    name,
+                                    e.target.value,
+                                    type
+                                  )
                                 }
                               />
 
@@ -627,7 +635,6 @@ export default function BusinessFundingForm() {
                             )}
                           </label>
 
-                          {/* Business Category Dropdown */}
                           {name === "category" ? (
                             <details
                               className="bf-category-dropdown"
@@ -637,11 +644,6 @@ export default function BusinessFundingForm() {
                                 id="bf-category-trigger"
                                 className="bf-category-trigger"
                                 aria-invalid={!!errors[name]}
-                                aria-describedby={
-                                  errors[name]
-                                    ? `bf-error-${name}`
-                                    : undefined
-                                }
                               >
                                 <span
                                   className={
@@ -650,12 +652,11 @@ export default function BusinessFundingForm() {
                                       : "bf-category-placeholder"
                                   }
                                 >
-                                  {data.category || "Select a category"}
+                                  {data.category ||
+                                    "Select a category"}
                                 </span>
 
-                                <FaChevronDown
-                                  className="bf-category-arrow"
-                                />
+                                <FaChevronDown className="bf-category-arrow" />
                               </summary>
 
                               <div className="bf-category-options">
@@ -668,7 +669,9 @@ export default function BusinessFundingForm() {
                                         ? "bf-category-active"
                                         : ""
                                     }`}
-                                    onClick={() => selectCategory(option)}
+                                    onClick={() =>
+                                      selectCategory(option)
+                                    }
                                   >
                                     {option}
                                   </button>
@@ -705,9 +708,7 @@ export default function BusinessFundingForm() {
                                   : type
                               }
                               min={
-                                type === "percent"
-                                  ? 0
-                                  : undefined
+                                type === "percent" ? 0 : undefined
                               }
                               max={
                                 type === "percent"
@@ -715,8 +716,7 @@ export default function BusinessFundingForm() {
                                   : undefined
                               }
                               step={
-                                type === "number" ||
-                                type === "percent"
+                                ["number", "percent"].includes(type)
                                   ? "any"
                                   : undefined
                               }
@@ -757,39 +757,44 @@ export default function BusinessFundingForm() {
             )}
 
             <div className="bf-actions">
+              {/* BACK BUTTON */}
               {step > 0 && (
                 <button
                   type="button"
                   className="bf-back"
                   disabled={sending}
-                  onClick={() => {
-                    setStep(step - 1);
-                    setErrors({});
-                    setSendError("");
-                    scrollTop();
-                  }}
+                  onClick={handleBack}
                 >
                   <FaArrowLeft /> Back
                 </button>
               )}
 
-              <button
-                type="submit"
-                className="bf-primary"
-                disabled={sending}
-              >
-                {sending
-                  ? "Submitting..."
-                  : step === STEPS.length - 1
-                  ? "Submit Enquiry"
-                  : "Next"}
+              {/* NEXT BUTTON: STEP 1 TO STEP 5 */}
+              {step < STEPS.length - 1 && (
+                <button
+                  type="button"
+                  className="bf-primary"
+                  disabled={sending}
+                  onClick={handleNext}
+                >
+                  Next <FaArrowRight />
+                </button>
+              )}
 
-                {step === STEPS.length - 1 ? (
+              {/* SUBMIT BUTTON: ONLY STEP 6 */}
+              {step === STEPS.length - 1 && (
+                <button
+                  type="submit"
+                  className="bf-primary"
+                  disabled={sending}
+                >
+                  {sending
+                    ? "Submitting..."
+                    : "Submit Enquiry"}
+
                   <FaPaperPlane />
-                ) : (
-                  <FaArrowRight />
-                )}
-              </button>
+                </button>
+              )}
             </div>
           </form>
         </>
